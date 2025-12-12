@@ -12,7 +12,8 @@ Version:	0.53.1
 Release:	1
 License:	GPL v2+
 Group:		Libraries
-Source0:	https://download.filezilla-project.org/libfilezilla/%{name}-%{version}.tar.xz
+#Source0-dl:	https://lib.filezilla-project.org/download.php
+Source0:	%{name}-%{version}.tar.xz
 # Source0-md5:	87c9003816698d576f0b4688938b90a0
 URL:		https://lib.filezilla-project.org/
 BuildRequires:	autoconf >= 2.50
