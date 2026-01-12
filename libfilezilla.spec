@@ -9,7 +9,7 @@ Summary:	Library for high-performing platform-independent programs
 Summary(pl.UTF-8):	Biblioteka do wydajnych programów niezależnych od platformy
 Name:		libfilezilla
 Version:	0.53.1
-Release:	1
+Release:	2
 License:	GPL v2+
 Group:		Libraries
 #Source0-dl:	https://lib.filezilla-project.org/download.php
