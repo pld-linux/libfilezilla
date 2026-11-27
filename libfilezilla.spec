@@ -3,18 +3,18 @@
 %bcond_without	apidocs		# doxygen API documentation
 %bcond_without	tests		# "make check"
 #
-%define		libver	57
+%define		libver	61
 #
 Summary:	Library for high-performing platform-independent programs
 Summary(pl.UTF-8):	Biblioteka do wydajnych programów niezależnych od platformy
 Name:		libfilezilla
-Version:	0.55.4
+Version:	0.59.0
 Release:	1
 License:	GPL v2+
 Group:		Libraries
 #Source0-dl:	https://lib.filezilla-project.org/download.php
 Source0:	%{name}-%{version}.tar.xz
-# Source0-md5:	3e45da113f29b72487b1bfda19afbc6f
+# Source0-md5:	e0b2141b8b3a96c77fc89657cf0a5d8b
 URL:		https://lib.filezilla-project.org/
 BuildRequires:	autoconf >= 2.50
 BuildRequires:	automake
