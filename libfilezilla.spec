@@ -1,7 +1,7 @@
 #
 # Conditional build:
 %bcond_without	apidocs		# doxygen API documentation
-%bcond_without	tests		# "make check"
+%bcond_without	tests		# unit tests
 #
 %define		libver	61
 #
@@ -17,7 +17,7 @@ Source0:	%{name}-%{version}.tar.xz
 # Source0-md5:	e0b2141b8b3a96c77fc89657cf0a5d8b
 URL:		https://lib.filezilla-project.org/
 BuildRequires:	autoconf >= 2.50
-BuildRequires:	automake
+BuildRequires:	automake >= 1:1.11
 %{?with_tests:BuildRequires:	cppunit-devel >= 1.13.0}
 %{?with_apidocs:BuildRequires:	doxygen}
 BuildRequires:	gettext-tools >= 0.11.0
@@ -31,9 +31,10 @@ BuildRequires:	libstdc++-devel >= 6:7
 BuildRequires:	libtool >= 2:2
 BuildRequires:	nettle-devel >= 3.3
 BuildRequires:	pkgconfig >= 1:0.7
+BuildRequires:	rpm-build >= 4.6
 BuildRequires:	rpmbuild(macros) >= 1.583
-Requires:	gnutls-libs >= 3.7.0
-Requires:	nettle >= 3.3
+Requires:	gnutls-libs%{?_isa} >= 3.7.0
+Requires:	nettle%{?_isa} >= 3.3
 Obsoletes:	libfilezilla-static < 0.53.1
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
@@ -68,10 +69,10 @@ programów niezależnych od platformy. Uwzględnione funkcje obejmują:
 Summary:	Header files for libfilezilla library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki libfilezilla
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	gnutls-devel >= 3.7.0
-Requires:	libstdc++-devel >= 6:7
-Requires:	nettle-devel >= 3.3
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	gnutls-devel%{?_isa} >= 3.7.0
+Requires:	libstdc++-devel%{?_isa} >= 6:7
+Requires:	nettle-devel%{?_isa} >= 3.3
 
 %description devel
 Header files for libfilezilla library.
@@ -83,6 +84,7 @@ Pliki nagłówkowe biblioteki libfilezilla.
 Summary:	%{name} API documentation
 Summary(pl.UTF-8):	Dokumentacja API biblioteki %{name}
 Group:		Documentation
+BuildArch:	noarch
 
 %description apidocs
 API documentation for %{name} library.
